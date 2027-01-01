@@ -9,7 +9,7 @@ COLS = 10
 ROWS = 20
 BOARD_X = 30
 BOARD_Y = 30
-PANEL_WIDTH = 170
+PANEL_WIDTH = 180
 WIDTH = BOARD_X * 2 + COLS * CELL_SIZE + PANEL_WIDTH
 HEIGHT = BOARD_Y * 2 + ROWS * CELL_SIZE
 FPS = 60
@@ -83,7 +83,7 @@ def main():
 	pygame.display.set_caption("Tetris")
 	clock = pygame.time.Clock()
 	font = pygame.font.Font(None, 30)
-	small_font = pygame.font.Font(None, 23)
+	small_font = pygame.font.Font(None, 21)
 	board, current, next_piece, score, lines, game_over = new_game()
 	fall_timer = 0
 	fall_delay = 250
@@ -204,10 +204,11 @@ def main():
 				if cell == "#":
 					draw_cell(panel_x + 12 + x * 22, BOARD_Y + 235 + y * 22,
 							  COLORS[next_piece.kind], 22)
-		controls = ["← →  Move", "↑ / X  Rotate", "Z  Rotate back", "↓  Soft drop", "Space  Hard drop"]
+		controls = ["MOVE:  Left/Right Arrow", "ROTATE:  Up Arrow / X", "ROTATE BACK:  Z", "SOFT DROP:  Down Arrow", "HARD DROP:  Space"]
+		screen.blit(small_font.render("CONTROLS", True, (165, 170, 185)), (panel_x, BOARD_Y + 360))
 		for i, text in enumerate(controls):
 			screen.blit(small_font.render(text, True, (165, 170, 185)),
-						(panel_x, BOARD_Y + 360 + i * 25))
+						(panel_x, BOARD_Y + 400 + i * 25))
 
 		if game_over:
 			overlay = pygame.Surface((COLS * CELL_SIZE, ROWS * CELL_SIZE), pygame.SRCALPHA)
